@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap');
+
+/*
+1 creazione del testo e formattazione di 1 parola da far ruotare
+2 inserimento delle altre 2 parole
+3 sovrapporre le 3 parole
+4 mostrare 1 parola e nascondere le altre 2
+5 animare 1 parola (fadein - fadeout con spostamento)
+6 animare le altre 2 parole
+7 ritardare progressivamente l'animazione delle altre 2 parole 
+*/
+@keyframes fadeIn {
+
+    0% {
+        opacity: 0;
+        transform: translateY(-30px)
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(30px)
+    }
+
+
+}
+
+body {
+    font-family: "STIX Two Text", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+#testoAlternato {
+    border: 2px solid #666666;
+    width: 500px;
+    height: auto;
+    padding: 1em;
+    margin: 2em;
+}
+
+
+
+.parole {
+    display: inline-block;
+    vertical-align: middle;
+    width: 200px;
+    height: 1.5em;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 0.2em;
+
+}
+
+.parole i {
+    position: absolute;
+    vertical-align: baseline;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: fadeIn 9s linear infinite;
+}
+
+
+.parole i:nth-child(1) {
+    color: #6b959c;
+    animation-delay: 0s;
+}
+
+.parole i:nth-child(2) {
+    color: #6b889d;
+    animation-delay: 3s;
+}
+
+.parole i:nth-child(3) {
+    color: #7b83a8;
+    animation-delay: 6s;
+}
